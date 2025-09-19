@@ -1,0 +1,72 @@
+html, body {
+  margin:0; padding:0; height:100%; background:white;
+  display:flex; justify-content:center; align-items:center; overflow:hidden;
+}
+.phone {
+  width:200px; height:380px; background:#000; border-radius:20px;
+  padding:5px; display:flex; justify-content:center; align-items:center; position:relative;
+}
+.screen {
+  width:100%; height:100%; border-radius:20px;
+  background:url("wallpaper.jpg") no-repeat center center; background-size:cover;
+  position:relative; overflow:hidden;
+}
+.punch-hole {
+  width:14px; height:14px; background:black; border-radius:50%;
+  position:absolute; top:8px; left:50%; transform:translateX(-50%);
+  z-index:3; box-shadow: inset 0 0 3px rgba(255,255,255,0.3);
+}
+.app-grid {
+  margin-top:20px; width:100%; display:grid;
+  grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(5,1fr);
+  gap:10px; padding:15px; box-sizing:border-box; position:relative; z-index:1;
+}
+.app { display:flex; justify-content:center; align-items:center; cursor:pointer; }
+.app div { width:35px; height:35px; border-radius:8px; }
+.app.red div{background:red;} .app.blue div{background:blue;}
+.app.green div{background:green;} .app.orange div{background:orange;}
+.app.empty div{background:transparent; cursor:default;}
+.nav-bar {
+  width:60px; height:5px; background:gray; border-radius:3px;
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  opacity:0.7; cursor:pointer; z-index:3;
+}
+.app-open {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background:white; border-radius:20px;
+  transform:scale(0); opacity:0;
+  transition: transform .4s ease, opacity .4s ease;
+  z-index:2; overflow:auto; display:flex; flex-direction:column;
+  padding:10px; box-sizing:border-box;
+}
+.app-open.active { transform:scale(1); opacity:1; }
+
+/* Galeri */
+.gallery-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:5px; }
+.gallery-grid img { width:100%; border-radius:8px; cursor:pointer; transition: transform .3s ease; }
+.gallery-fullscreen { width:100%; height:100%; object-fit:contain; border-radius:8px; }
+
+/* Kalkulator */
+.calc-view { width:90%; height:auto; margin:auto; display:flex; flex-direction:column; background:#f9f9f9; border-radius:10px; padding:5px; }
+#calcDisplay { width:100%; height:35px; margin-bottom:5px; font-size:16px; text-align:right; border-radius:5px; border:1px solid #ccc; padding:5px; box-sizing:border-box; }
+.calc-buttons { display:grid; grid-template-columns:repeat(4,1fr); grid-gap:5px; }
+.calc-btn { font-size:14px; padding:8px; border:none; border-radius:5px; cursor:pointer; transition:all .1s; }
+.calc-btn.number { background:#ddd; }
+.calc-btn.operator { background:#ff9500; color:white; }
+.calc-btn:hover { filter:brightness(0.9); transform:scale(0.97); }
+
+/* Telepon */
+.phone-view {
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  width:100%; padding:5px; border-radius:10px; height:100%; box-sizing:border-box;
+}
+#phoneDisplay { font-size:18px; text-align:center; margin-bottom:5px; min-height:25px; }
+.keypad { display:grid; grid-template-columns:repeat(3,1fr); grid-gap:5px; justify-items:center; align-items:center; }
+.keypad-btn { width:40px; height:40px; border-radius:50%; border:none; background:#ddd; font-size:16px; cursor:pointer; display:flex; justify-content:center; align-items:center; transition:all .1s; }
+.keypad-btn:hover { filter:brightness(0.9); transform:scale(0.97); }
+.call-btn { background:green; color:white; }
+.delete-btn { background:red; color:white; }
+.call-status { text-align:center; margin-top:5px; font-size:12px; }
+
+/* Coming */
+.coming-view { display:flex; justify-content:center; align-items:center; height:100%; font-size:14px; text-align:center; }
